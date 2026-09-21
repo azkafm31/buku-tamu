@@ -1,5 +1,6 @@
 <?php
 include_once('templates/header.php');
+require_once('function.php');
 
 // jika ada id_tamu di url
 if (isset($_GET['id_tamu'])) {
