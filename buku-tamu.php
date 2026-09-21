@@ -72,7 +72,7 @@ include_once('templates/header.php');
                                 <td><?= $tamu['kepentingan'] ?></td>
                                 <td>
                                     <a class="btn btn-success" href="edit-tamu.php?id_tamu=<?= $tamu['id_tamu']?>">Edit</a>
-                                    <button class="btn btn-danger" type="button">Hapus</button>
+                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger" href="hapus-tamu.php?id_tamu=<?= $tamu['id_tamu']?>">Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
