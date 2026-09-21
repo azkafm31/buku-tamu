@@ -3,8 +3,8 @@
 require_once 'function.php';
 
 // jika ada id
-if (isset($_GET['id'])) {
-    $id = $_GET['id'];
+if (isset($_GET['id_tamu'])) {
+    $id = $_GET['id_tamu'];
     if (hapus_tamu($id) > 0) {
         // jika data berhasil di hapus maka akan muncul alert
         echo "<script>alert('Data Berhasil di hapus!')</script>";
