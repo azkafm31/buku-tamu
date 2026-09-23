@@ -8,12 +8,12 @@ include_once('templates/header.php');
 <div class="container-fluid">
 
     <!-- Page Heading -->
-    <h1 class="h3 mb-4 text-gray-800">Data User</h1>
+    <h1 class="h3 mb-4 text-gray-800">Data Users</h1>
 
     <?php
     // jika ada tombol simpan
     if (isset($_POST['simpan'])) {
-        if (tambah_user($_POST) > 0) {
+        if (tambah_tamu($_POST) > 0) {
     ?>
             <div class="alert alert-success" role="alert">
                 Data berhasil disimpan!
@@ -36,7 +36,7 @@ include_once('templates/header.php');
                 <span class="icon text-white-50">
                     <i class="fas fa-plus"></i>
                 </span>
-                <span class="text">Data User</span>
+                <span class="text">Data Users</span>
             </button>
         </div>
         <div class="card-body">
@@ -63,9 +63,7 @@ include_once('templates/header.php');
                                 <td><?= $user['user_role'] ?></td>
                                 <td>
                                     <a class="btn btn-success" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
-                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger"
-                                        href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus
-                                    </a>
+                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger" href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -90,43 +88,54 @@ include_once('templates/header.php');
             </div>
 
             <?php
-            $query = mysqli_query($koneksi, "SELECT max(id_user) as kodeTerbesar FROM users");
+            $query = mysqli_query($koneksi, "SELECT max(id_tamu) as kodeTerbesar FROM buku_tamu");
             $data = mysqli_fetch_array($query);
-            $kodeuser = $data['kodeTerbesar'];
+            $kodeTamu = $data['kodeTerbesar'];
 
-            $urutan = (int) substr($kodeuser, 3, 2);
+            $urutan = (int) substr($kodeTamu, 2, 3);
 
             $urutan++;
 
-            $huruf = "usr";
-            $kodeuser = $huruf . sprintf("%02s", $urutan);
+            $huruf = "zt";
+            $kodeTamu = $huruf . sprintf("%03s", $urutan);
             ?>
 
             <form method="post" action="">
                 <div class="modal-body">
-                    <input type="hidden" name="id_user" id="id_user" value="<?= $kodeuser ?>">
+                    <input type="hidden" name="id_tamu" id="id_tamu" value="<?= $kodeTamu ?>">
 
                     <div class="form-group row">
-                        <label for="username" class="col-sm-3 col-form-label">Username</label>
+                        <label for="nama_tamu" class="col-sm-3 col-form-label">Nama Tamu</label>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control" id="username" name="username" required>
+                            <input type="text" class="form-control" id="nama_tamu" name="nama_tamu">
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="password" class="col-sm-3 col-form-label">Password</label>
+                        <label for="alamat" class="col-sm-3 col-form-label">Alamat</label>
                         <div class="col-sm-8">
-                            <input type="password" class="form-control" id="password" name="password" required>
+                            <textarea class="form-control" id="alamat" name="alamat"></textarea>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="user_role" class="col-sm-3 col-form-label">User Role</label>
+                        <label for="no_hp" class="col-sm-3 col-form-label">No. Telepon</label>
                         <div class="col-sm-8">
-                            <select class="form-control" id="user_role" name="user_role">
-                                <option value="admin">Administrator</option>
-                                <option value="operator">Operator</option>
-                            </select>
+                            <input type="text" class="form-control" id="no_hp" name="no_hp">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="bertemu" class="col-sm-3 col-form-label">Bertemu dg.</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="bertemu" name="bertemu">
+                        </div>
+                    </div>
+
+                    <div class="form-group row">
+                        <label for="kepentingan" class="col-sm-3 col-form-label">Kepentingan</label>
+                        <div class="col-sm-8">
+                            <input type="text" class="form-control" id="kepentingan" name="kepentingan">
                         </div>
                     </div>
                 </div>
@@ -139,6 +148,7 @@ include_once('templates/header.php');
         </div>
     </div>
 </div>
+
 
 <?php
 include_once('templates/footer.php');
