@@ -1,6 +1,37 @@
 <?php
 require_once('function.php');
 require_once('koneksi.php');
+
+// Proses simpan data user
+if (isset($_POST['simpan'])) {
+    if (tambah_user($_POST) > 0) {
+        echo "<script>
+                alert('Data berhasil disimpan!');
+                document.location.href = 'users.php';
+              </script>";
+    } else {
+        echo "<script>
+                alert('Data gagal disimpan!');
+                document.location.href = 'users.php';
+              </script>";
+    }
+}
+
+// Generate ID User Otomatis (usr01, usr02, dst)
+$query = mysqli_query($koneksi, "SELECT max(id_user) as kodeTerbesar FROM users");
+$data = mysqli_fetch_array($query);
+$kodeuser = $data['kodeTerbesar'];
+
+if ($kodeuser) {
+    $urutan = (int) substr($kodeuser, 3, 2);
+    $urutan++;
+} else {
+    $urutan = 1;
+}
+
+$huruf = "usr";
+$kodeuser = $huruf . sprintf("%02s", $urutan);
+
 include_once('templates/header.php');
 ?>
 
@@ -8,26 +39,7 @@ include_once('templates/header.php');
 <div class="container-fluid">
 
     <!-- Page Heading -->
-    <h1 class="h3 mb-4 text-gray-800">Data Users</h1>
-
-    <?php
-    // jika ada tombol simpan
-    if (isset($_POST['simpan'])) {
-        if (tambah_tamu($_POST) > 0) {
-    ?>
-            <div class="alert alert-success" role="alert">
-                Data berhasil disimpan!
-            </div>
-        <?php
-        } else {
-        ?>
-            <div class="alert alert-danger" role="alert">
-                Data gagal disimpan!
-            </div>
-    <?php
-        }
-    }
-    ?>
+    <h1 class="h3 mb-4 text-gray-800">Data User</h1>
 
     <!-- DataTales Example -->
     <div class="card shadow mb-4">
@@ -36,7 +48,7 @@ include_once('templates/header.php');
                 <span class="icon text-white-50">
                     <i class="fas fa-plus"></i>
                 </span>
-                <span class="text">Data Users</span>
+                <span class="text">Data User</span>
             </button>
         </div>
         <div class="card-body">
@@ -45,6 +57,7 @@ include_once('templates/header.php');
                     <thead>
                         <tr>
                             <th>No</th>
+                            <th>ID User</th>
                             <th>Username</th>
                             <th>User Role</th>
                             <th>Aksi</th>
@@ -52,18 +65,17 @@ include_once('templates/header.php');
                     </thead>
                     <tbody>
                         <?php
-                        // penomoran auto-increment
                         $no = 1;
-                        // Query untuk memanggil semua data dari tabel users
                         $users = query("SELECT * FROM users");
                         foreach ($users as $user) : ?>
                             <tr>
                                 <td><?= $no++; ?></td>
+                                <td><?= $user['id_user'] ?></td>
                                 <td><?= $user['username'] ?></td>
                                 <td><?= $user['user_role'] ?></td>
                                 <td>
-                                    <a class="btn btn-success" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
-                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger" href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus</a>
+                                    <a class="btn btn-success btn-sm" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
+                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger btn-sm" href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -81,61 +93,38 @@ include_once('templates/header.php');
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="tambahModalLabel">Modal title</h5>
+                <h5 class="modal-title" id="tambahModalLabel">Tambah Data User</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
-            <?php
-            $query = mysqli_query($koneksi, "SELECT max(id_tamu) as kodeTerbesar FROM buku_tamu");
-            $data = mysqli_fetch_array($query);
-            $kodeTamu = $data['kodeTerbesar'];
-
-            $urutan = (int) substr($kodeTamu, 2, 3);
-
-            $urutan++;
-
-            $huruf = "zt";
-            $kodeTamu = $huruf . sprintf("%03s", $urutan);
-            ?>
-
             <form method="post" action="">
                 <div class="modal-body">
-                    <input type="hidden" name="id_tamu" id="id_tamu" value="<?= $kodeTamu ?>">
+                    <!-- Pastikan input id_user terikutsertakan di sini -->
+                    <input type="hidden" name="id_user" id="id_user" value="<?= $kodeuser ?>">
 
                     <div class="form-group row">
-                        <label for="nama_tamu" class="col-sm-3 col-form-label">Nama Tamu</label>
+                        <label for="username" class="col-sm-3 col-form-label">Username</label>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control" id="nama_tamu" name="nama_tamu">
+                            <input type="text" class="form-control" id="username" name="username" required>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="alamat" class="col-sm-3 col-form-label">Alamat</label>
+                        <label for="password" class="col-sm-3 col-form-label">Password</label>
                         <div class="col-sm-8">
-                            <textarea class="form-control" id="alamat" name="alamat"></textarea>
+                            <input type="password" class="form-control" id="password" name="password" required>
                         </div>
                     </div>
 
                     <div class="form-group row">
-                        <label for="no_hp" class="col-sm-3 col-form-label">No. Telepon</label>
+                        <label for="user_role" class="col-sm-3 col-form-label">User Role</label>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control" id="no_hp" name="no_hp">
-                        </div>
-                    </div>
-
-                    <div class="form-group row">
-                        <label for="bertemu" class="col-sm-3 col-form-label">Bertemu dg.</label>
-                        <div class="col-sm-8">
-                            <input type="text" class="form-control" id="bertemu" name="bertemu">
-                        </div>
-                    </div>
-
-                    <div class="form-group row">
-                        <label for="kepentingan" class="col-sm-3 col-form-label">Kepentingan</label>
-                        <div class="col-sm-8">
-                            <input type="text" class="form-control" id="kepentingan" name="kepentingan">
+                            <select class="form-control" id="user_role" name="user_role" required>
+                                <option value="admin">Admin</option>
+                                <option value="operator">Operator</option>
+                            </select>
                         </div>
                     </div>
                 </div>
@@ -148,7 +137,6 @@ include_once('templates/header.php');
         </div>
     </div>
 </div>
-
 
 <?php
 include_once('templates/footer.php');
