@@ -76,7 +76,7 @@ if (!isset($_SESSION['login'])) {
             if (isset($_SESSION['role']) && $_SESSION['role'] == 'operator') :
             ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="buku_tamu.php">
+                    <a class="nav-link" href="buku-tamu.php">
                         <i class="fas fa-fw fa-book-open"></i>
                         <span>Buku Tamu</span>
                     </a>

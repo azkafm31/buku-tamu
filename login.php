@@ -1,10 +1,12 @@
 <?php
 session_start();
-require_once('koneksi.php');
 
-if(isset($_SESSION['login'])) {
-    header("Location: index.php");
+require 'koneksi.php';
+
+if (isset($_SESSION['login'])) {
+    header('location: index.php');
 }
+
 
 if (isset($_POST['login'])) {
     $username = $_POST['username'];
@@ -22,7 +24,7 @@ if (isset($_POST['login'])) {
             $_SESSION['login'] = true;
             $_SESSION['username'] = $username;
             $_SESSION['role'] = $row['user_role'];
-            
+
             // login berhasil
             header("Location: index.php");
             exit;
@@ -62,11 +64,11 @@ if (isset($_POST['login'])) {
     <div class="container">
 
         <?php
-        if(isset($error)) : ?>
-        <div class="alert alert-danger mt-3" role="alert">
-            Username / Password salah!
-        </div>
-        <?php 
+        if (isset($error)) : ?>
+            <div class="alert alert-danger mt-3" role="alert">
+                Username atau password salah!
+            </div>
+        <?php
         endif;
         ?>
 
@@ -89,17 +91,14 @@ if (isset($_POST['login'])) {
                                     </div>
                                     <form method="post" action="" class="user">
                                         <div class="form-group">
-                                            <input type="text" class="form-control form-control-user"
-                                                id="username" name="username" placeholder="Username ...">
+                                            <input type="text" class="form-control form-control-user" id="username" name="username" placeholder="Username ...">
                                         </div>
                                         <div class="form-group">
-                                            <input type="password" class="form-control form-control-user"
-                                                id="password" name="password" placeholder="Password..">
+                                            <input type="password" class="form-control form-control-user" id="password" name="password" placeholder="Password ..">
                                         </div>
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox small">
-                                                <input type="checkbox" class="custom-control-input"
-                                                    id="remember" name="remember">
+                                                <input type="checkbox" class="custom-control-input" id="remember" name="remember">
                                                 <label class="custom-control-label" for="customCheck">Remember Me</label>
                                             </div>
                                         </div>
@@ -116,11 +115,8 @@ if (isset($_POST['login'])) {
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- Bootstrap core JavaScript-->

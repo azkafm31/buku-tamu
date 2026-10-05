@@ -3,7 +3,7 @@ require_once('function.php');
 require_once('koneksi.php');
 include_once('templates/header.php');
 
-if(($_SESSION['role']) != 'admin') {
+if(($_SESSION['role']) != 'operator') {
     echo "<script>alert('Anda tidak memiliki akses')</script>";
     echo "<script>window.location.href='index.php'</script>";
 }
@@ -76,8 +76,8 @@ if(($_SESSION['role']) != 'admin') {
                                 <td><?= $tamu['bertemu'] ?></td>
                                 <td><?= $tamu['kepentingan'] ?></td>
                                 <td>
-                                    <a class="btn btn-success" href="edit-tamu.php?id_tamu=<?= $tamu['id_tamu']?>">Edit</a>
-                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger" href="hapus-tamu.php?id_tamu=<?= $tamu['id_tamu']?>">Hapus</a>
+                                    <a class="btn btn-success" href="edit-tamu.php?id_tamu=<?= $tamu['id_tamu'] ?>">Edit</a>
+                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger" href="hapus-tamu.php?id_tamu=<?= $tamu['id_tamu'] ?>">Hapus</a>
                                 </td>
                             </tr>
                         <?php endforeach; ?>
@@ -114,7 +114,7 @@ if(($_SESSION['role']) != 'admin') {
             $kodeTamu = $huruf . sprintf("%03s", $urutan);
             ?>
 
-            <form method="post" action="">
+            <form method="post" action="" enctype="multipart/form-data">
                 <div class="modal-body">
                     <input type="hidden" name="id_tamu" id="id_tamu" value="<?= $kodeTamu ?>">
 
@@ -154,6 +154,14 @@ if(($_SESSION['role']) != 'admin') {
                     </div>
                 </div>
 
+                <div class="form-group row pl-3">
+                    <label for="gambar" class="col-sm-3 col-form-label pl-3">Unggah Foto</label>
+                    <div class="custom-file col-sm-8">
+                        <input type="file" class="custom-file-input" id="gambar" name="gambar">
+                        <label class="custom-file-label" for="gambar">Choose file</label>
+                    </div>
+                </div>
+
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Keluar</button>
                     <button type="submit" name="simpan" class="btn btn-primary">Simpan</button>
@@ -162,7 +170,6 @@ if(($_SESSION['role']) != 'admin') {
         </div>
     </div>
 </div>
-
 
 <?php
 include_once('templates/footer.php');
