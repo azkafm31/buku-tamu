@@ -59,24 +59,35 @@ if (!isset($_SESSION['login'])) {
                     <span>Dashboard</span></a>
             </li>
 
-            <li class="nav-item">
-                <a class="nav-link" href="buku-tamu.php">
-                    <i class="fas fa-fw fa-book-open"></i>
-                    <span>Buku Tamu</span></a>
-            </li>
+            <?php
+            // Jika role yang login adalah admin, tampilkan menu User
+            if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') :
+            ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="users.php">
+                        <i class="fas fa-fw fa-users"></i>
+                        <span>User</span>
+                    </a>
+                </li>
+            <?php endif; ?>
+
+            <?php
+            // Jika role yang login adalah operator, tampilkan menu Buku Tamu
+            if (isset($_SESSION['role']) && $_SESSION['role'] == 'operator') :
+            ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="buku_tamu.php">
+                        <i class="fas fa-fw fa-book-open"></i>
+                        <span>Buku Tamu</span>
+                    </a>
+                </li>
+            <?php endif; ?>
 
             <li class="nav-item">
                 <a class="nav-link" href="laporan.php">
                     <i class="fas fa-fw fa-file-alt"></i>
                     <span>Laporan</span></a>
             </li>
-
-            <li class="nav-item">
-                <a class="nav-link" href="users.php">
-                    <i class="fas fa-fw fa-users"></i>
-                    <span>User</span></a>
-            </li>
-
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
 
