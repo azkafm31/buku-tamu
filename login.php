@@ -1,19 +1,28 @@
 <?php
-require 'koneksi.php';
-if(isset($_POST['login'])) {
+session_start();
+require_once('koneksi.php');
+
+if(isset($_SESSION['login'])) {
+    header("Location: index.php");
+}
+
+if (isset($_POST['login'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
     $result = mysqli_query($koneksi, "SELECT * FROM users WHERE username = '$username'");
 
     // cek apakah ada username
-    if(mysqli_num_rows($result) === 1) {
+    if (mysqli_num_rows($result) === 1) {
 
         // cek apakah passwordnya benar
         $row = mysqli_fetch_assoc($result);
 
-        if(password_verify($password, $row['password'])) {
-
+        if (password_verify($password, $row['password'])) {
+            $_SESSION['login'] = true;
+            $_SESSION['username'] = $username;
+            $_SESSION['role'] = $row['user_role'];
+            
             // login berhasil
             header("Location: index.php");
             exit;
@@ -21,7 +30,6 @@ if(isset($_POST['login'])) {
     }
 
     $error = true;
-
 }
 ?>
 
