@@ -1,0 +1,17 @@
+{
+    "name": "asustuf/buku-tamu",
+    "autoload": {
+        "psr-4": {
+            "Asustuf\\BukuTamu\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "azka",
+            "email": "azka.fm31@gmail.com"
+        }
+    ],
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.10"
+    }
+}
