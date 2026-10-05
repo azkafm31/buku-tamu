@@ -24,9 +24,9 @@ if (isset($_POST['simpan'])) {
         <div class="alert alert-success" role="alert">
             Data berhasil diubah!
         </div>
-<?php
+    <?php
     } else {
-?>
+    ?>
         <div class="alert alert-danger" role="alert">
             Data gagal diubah!
         </div>
@@ -48,8 +48,9 @@ if (isset($_POST['simpan'])) {
             <h6>Data Tamu</h6>
         </div>
         <div class="card-body">
-            <form method="post" action="">
+            <form method="post" action="" enctype="multipart/form-data">
                 <input type="hidden" name="id_tamu" id="id_tamu" value="<?= $id_tamu ?>">
+                <input type="hidden" name="gambarLama" id="gambarLama value=" <?= $data['gambar']; ?>">
 
                 <div class="form-group row">
                     <label for="nama_tamu" class="col-sm-3 col-form-label">Nama Tamu</label>
@@ -83,6 +84,14 @@ if (isset($_POST['simpan'])) {
                     <label for="kepentingan" class="col-sm-3 col-form-label">Kepentingan</label>
                     <div class="col-sm-8">
                         <input type="text" class="form-control" id="kepentingan" name="kepentingan" value="<?= $data['kepentingan'] ?>">
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <label for="gambar" class="col-sm-3 col-form-label">Gambar Foto</label>
+                    <div class="col-sm-8">
+                        <img src="assets/upload_gambar/<?= $data['gambar']; ?>" alt="" width="30%">
+                        <input type="file" class="form-control-file" id="gambar" name="gambar">
                     </div>
                 </div>
 
