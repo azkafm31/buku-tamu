@@ -132,3 +132,4 @@ function ganti_password($data) {
 
     return mysqli_affected_rows($koneksi);
 }
+
