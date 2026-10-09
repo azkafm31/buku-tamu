@@ -47,7 +47,7 @@ include_once('templates/header.php');
         </div>
         <div class="card-body">
             <form method="post" action="">
-                <input type="hidden" name="id_user" id="id_user" value="<?= $id_user ?>">
+                <input type="hidden" name="id_user" id="id_user" value="<?= $id_user ?>" required>
 
                 <div class="form-group row">
                     <label for="username" class="col-sm-3 col-form-label">Username</label>

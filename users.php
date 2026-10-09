@@ -88,7 +88,7 @@ if(($_SESSION['role']) != 'admin') {
                                     </button>
                                     <a class="btn btn-success" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
                                     <a onclick="confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger"
-                                        href="hapus_user.php?id=<?= $user['id_user'] ?>">Hapus
+                                        href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus
                                     </a>
                                 </td>
                             </tr>
@@ -121,7 +121,7 @@ $kodeuser = $huruf . sprintf("%02s", $urutan);
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-5" id="tambahModalLabel">Modal title</h1>
+                <h1 class="modal-title fs-5" id="tambahModalLabel">Tambah Users</h1>
                 <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -140,7 +140,7 @@ $kodeuser = $huruf . sprintf("%02s", $urutan);
                     <div class="form-group row">
                         <label for="password" class="col-sm-3 col-form-label">Password</label>
                         <div class="col-sm-8">
-                            <input class="form-control" id="password" name="password" minlength="6" required>
+                            <input class="form-control" type="password" id="password" name="password" minlength="6" required>
                         </div>
                     </div>
 

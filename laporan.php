@@ -68,7 +68,6 @@ if (isset($_POST['tampilkan'])) {
                             <th>No. Telp/HP</th>
                             <th>Bertemu Dengan</th>
                             <th>Kepentingan</th>
-                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
