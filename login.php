@@ -5,14 +5,18 @@ require 'koneksi.php';
 
 if (isset($_SESSION['login'])) {
     header('location: index.php');
+    exit;
 }
 
 
 if (isset($_POST['login'])) {
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
 
-    $result = mysqli_query($koneksi, "SELECT * FROM users WHERE username = '$username'");
+    $stmt = mysqli_prepare($koneksi, "SELECT id_user, username, password, user_role FROM users WHERE username = ?");
+    mysqli_stmt_bind_param($stmt, "s", $username);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
     // cek apakah ada username
     if (mysqli_num_rows($result) === 1) {
@@ -22,7 +26,7 @@ if (isset($_POST['login'])) {
 
         if (password_verify($password, $row['password'])) {
             $_SESSION['login'] = true;
-            $_SESSION['username'] = $username;
+            $_SESSION['username'] = $row['username'];
             $_SESSION['role'] = $row['user_role'];
 
             // login berhasil
@@ -99,7 +103,7 @@ if (isset($_POST['login'])) {
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox small">
                                                 <input type="checkbox" class="custom-control-input" id="remember" name="remember">
-                                                <label class="custom-control-label" for="customCheck">Remember Me</label>
+                                                <label class="custom-control-label" for="remember">Remember Me</label>
                                             </div>
                                         </div>
                                         <button type="submit" name="login" class="btn btn-primary btn-user btn-block">
@@ -108,7 +112,7 @@ if (isset($_POST['login'])) {
                                     </form>
                                     <hr>
                                     <div class="text-center">
-                                        <a class="small" href="forgot-password.html">Forgot Password?</a>
+                                        <a class="small" href="#" onclick="alert('Silakan hubungi administrator untuk reset password.'); return false;">Forgot Password?</a>
                                     </div>
                                 </div>
                             </div>

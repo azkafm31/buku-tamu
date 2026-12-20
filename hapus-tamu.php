@@ -1,4 +1,18 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['login'])) {
+    header('Location: login.php');
+    exit;
+}
+
+if (($_SESSION['role'] ?? '') != 'operator') {
+    echo "<script>alert('Anda tidak memiliki akses'); window.location.href='index.php';</script>";
+    exit;
+}
+
 // panggil file function.php
 require_once 'function.php';
 
@@ -13,7 +27,11 @@ if (isset($_GET['id_tamu'])) {
     } else {
         // jika gagal di hapus
         echo "<script>alert('Data Gagal di hapus!')</script>";
+        echo "<script>window.location.href='buku-tamu.php'</script>";
     }
+} else {
+    header('Location: buku-tamu.php');
+    exit;
 }
 
 ?>

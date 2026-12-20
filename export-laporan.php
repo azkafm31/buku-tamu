@@ -1,4 +1,13 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['login'])) {
+    header('Location: login.php');
+    exit;
+}
+
 include('koneksi.php');
 require 'vendor/autoload.php';
 
@@ -18,15 +27,17 @@ $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(16);
 $sheet->getStyle('A1')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
 // Sub-judul Periode jika dipreview/filter
-if (isset($_GET['p_awal']) && isset($_GET['p_akhir'])) {
+if (!empty($_GET['p_awal']) && !empty($_GET['p_akhir'])) {
     $p_awal = $_GET['p_awal'];
     $p_akhir = $_GET['p_akhir'];
+    $p_awal_sql = mysqli_real_escape_string($koneksi, $p_awal);
+    $p_akhir_sql = mysqli_real_escape_string($koneksi, $p_akhir);
     $sheet->mergeCells('A2:G2');
     $sheet->setCellValue('A2', "Periode: $p_awal s.d $p_akhir");
     $sheet->getStyle('A2')->getFont()->setItalic(true)->setSize(11);
     $sheet->getStyle('A2')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
-    $data = mysqli_query($koneksi, "SELECT * FROM buku_tamu WHERE tanggal BETWEEN '$p_awal' AND '$p_akhir' ORDER BY tanggal DESC");
+    $data = mysqli_query($koneksi, "SELECT * FROM buku_tamu WHERE tanggal BETWEEN '$p_awal_sql' AND '$p_akhir_sql' ORDER BY tanggal DESC");
     $startRow = 4; // Baris header tabel jika ada sub-judul
 } else {
     $data = mysqli_query($koneksi, "SELECT * FROM buku_tamu ORDER BY tanggal DESC");

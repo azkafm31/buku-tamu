@@ -3,9 +3,10 @@ require_once('function.php');
 include_once('templates/header.php');
 global $koneksi;
 
-if(($_SESSION['role']) != 'admin') {
+if (($_SESSION['role'] ?? '') != 'admin') {
     echo "<script>alert('Anda tidak memiliki akses')</script>";
     echo "<script>window.location.href='index.php'</script>";
+    exit;
 }
 ?>
 
@@ -87,7 +88,7 @@ if(($_SESSION['role']) != 'admin') {
                                         <span class="text">Ganti Password</span>
                                     </button>
                                     <a class="btn btn-success" href="edit-user.php?id=<?= $user['id_user'] ?>">Ubah</a>
-                                    <a onclick="confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger"
+                                    <a onclick="return confirm('Apakah anda yakin ingin menghapus data ini?')" class="btn btn-danger"
                                         href="hapus-user.php?id=<?= $user['id_user'] ?>">Hapus
                                     </a>
                                 </td>
@@ -108,7 +109,7 @@ if(($_SESSION['role']) != 'admin') {
 // mengambil data barang dari tabel dengan kode terbesar
 $query = mysqli_query($koneksi, "SELECT max(id_user) as kodeTerbesar FROM users");
 $data = mysqli_fetch_array($query);
-$kodeuser = $data['kodeTerbesar'];
+$kodeuser = $data['kodeTerbesar'] ?? '';
 
 $urutan = (int) substr($kodeuser, 3, 2);
 $urutan++;
@@ -122,7 +123,7 @@ $kodeuser = $huruf . sprintf("%02s", $urutan);
         <div class="modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="tambahModalLabel">Tambah Users</h1>
-                <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -183,15 +184,15 @@ $kodeuser = $huruf . sprintf("%02s", $urutan);
 
             <div class="modal-body">
                 <form method="post" action="">
-                    <input type="hidden" name="id_user" id="id_user">
+                    <input type="hidden" name="id_user" id="id_user_password">
 
                     <div class="form-group row">
-                        <label for="password" class="col-sm-4 col-form-label">
+                        <label for="password_baru" class="col-sm-4 col-form-label">
                             Password Baru
                         </label>
 
                         <div class="col-sm-7">
-                            <input type="password" class="form-control" id="password" name="password" minlength="6" required>
+                            <input type="password" class="form-control" id="password_baru" name="password" minlength="6" required>
                         </div>
                     </div>
 

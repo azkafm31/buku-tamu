@@ -36,7 +36,7 @@
             <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                <a class="btn btn-primary" href="login.html">Logout</a>
+                <a class="btn btn-primary" href="logout.php">Logout</a>
             </div>
         </div>
     </div>
@@ -60,17 +60,6 @@
 <script src="assets/js/demo/datatables-demo.js"></script>
 
 <script>
-    $(document).ready(function() {
-        window.setTimeout(function() {
-            $(".alert").fadeTo(500, 0).slideUp(500, function() {
-                $(this).remove();
-            });
-        }, 4000);
-        $('#dataTable').DataTable();
-    });
-</script>
-
-<script>
     // auto hide notifikasi
     $(document).ready(function() {
         window.setTimeout(function() {
@@ -84,9 +73,8 @@
     $('#gantiPassword').on('show.bs.modal', function(event) {
         var button = $(event.relatedTarget)
         var id = button.data('id')
-        console.log(id)
         var modal = $(this)
-        modal.find('.modal-body #id_user ').val(id)
+        modal.find('.modal-body input[name="id_user"]').val(id)
     })
 </script>
 </body>

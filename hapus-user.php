@@ -1,4 +1,18 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['login'])) {
+    header('Location: login.php');
+    exit;
+}
+
+if (($_SESSION['role'] ?? '') != 'admin') {
+    echo "<script>alert('Anda tidak memiliki akses'); document.location.href = 'index.php';</script>";
+    exit;
+}
+
 // panggil file function.php
 require_once 'function.php';
 

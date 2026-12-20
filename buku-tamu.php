@@ -3,9 +3,10 @@ require_once('function.php');
 require_once('koneksi.php');
 include_once('templates/header.php');
 
-if(($_SESSION['role']) != 'operator') {
+if (($_SESSION['role'] ?? '') != 'operator') {
     echo "<script>alert('Anda tidak memiliki akses')</script>";
     echo "<script>window.location.href='index.php'</script>";
+    exit;
 }
 ?>
 
@@ -104,7 +105,7 @@ if(($_SESSION['role']) != 'operator') {
             <?php
             $query = mysqli_query($koneksi, "SELECT max(id_tamu) as kodeTerbesar FROM buku_tamu");
             $data = mysqli_fetch_array($query);
-            $kodeTamu = $data['kodeTerbesar'];
+            $kodeTamu = $data['kodeTerbesar'] ?? '';
 
             $urutan = (int) substr($kodeTamu, 2, 3);
 

@@ -1,4 +1,19 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['login'])) {
+    header('location: login.php');
+    exit;
+}
+
+if (($_SESSION['role'] ?? '') != 'admin') {
+    echo "<script>alert('Anda tidak memiliki akses')</script>";
+    echo "<script>window.location.href='index.php'</script>";
+    exit;
+}
+
 require_once('function.php');
 
 // 1. Cek parameter URL (Mendukung ?id_user=... maupun ?id=...)
@@ -25,7 +40,13 @@ if (isset($_POST['simpan'])) {
 }
 
 // 3. Ambil data terbaru dari database (Setelah proses simpan selesai)
-$data = query("SELECT * FROM users WHERE id_user = '$id_user'")[0];
+$id_user_escaped = mysqli_real_escape_string($koneksi, $id_user);
+$rows = query("SELECT * FROM users WHERE id_user = '$id_user_escaped'");
+if (empty($rows)) {
+    header("Location: users.php");
+    exit;
+}
+$data = $rows[0];
 
 // 4. Baru tampilkan header HTML
 include_once('templates/header.php');

@@ -3,12 +3,14 @@ include_once('templates/header.php');
 require_once('function.php');
 
 if (isset($_POST['tampilkan'])) {
-    $p_awal = $_POST['p_awal'];
-    $p_akhir = $_POST['p_akhir'];
+    $p_awal = $_POST['p_awal'] ?? '';
+    $p_akhir = $_POST['p_akhir'] ?? '';
 
-    $link = "export-laporan.php?cari=true&p_awal=$p_awal&p_akhir=$p_akhir";
+    $link = "export-laporan.php?cari=true&p_awal=" . urlencode($p_awal) . "&p_akhir=" . urlencode($p_akhir);
+    $p_awal_sql = mysqli_real_escape_string($koneksi, $p_awal);
+    $p_akhir_sql = mysqli_real_escape_string($koneksi, $p_akhir);
     // Query untuk memanggil semua data dari tabel buku_tamu
-    $buku_tamu = query("SELECT * FROM buku_tamu WHERE tanggal BETWEEN '$p_awal' AND '$p_akhir' ");
+    $buku_tamu = query("SELECT * FROM buku_tamu WHERE tanggal BETWEEN '$p_awal_sql' AND '$p_akhir_sql' ");
 } else {
     $buku_tamu = query("SELECT * FROM buku_tamu ORDER BY tanggal DESC");
 }
@@ -31,9 +33,9 @@ if (isset($_POST['tampilkan'])) {
                             <form method="post" action="">
                                 <div class="d-flex align-items-center" style="gap: 6px;">
                                     <span class="font-weight-bold text-primary text-uppercase" style="font-size: 13px; white-space: nowrap;">PERIODE</span>
-                                    <input type="date" class="form-control form-control-sm" id="p_awal" name="p_awal" style="width: 125px; font-size: 12px; height: 31px;" required>
+                                    <input type="date" class="form-control form-control-sm" id="p_awal" name="p_awal" value="<?= htmlspecialchars($p_awal ?? ''); ?>" style="width: 125px; font-size: 12px; height: 31px;" required>
                                     <span class="font-weight-bold text-primary" style="font-size: 13px; white-space: nowrap;">s.d</span>
-                                    <input type="date" class="form-control form-control-sm" id="p_akhir" name="p_akhir" style="width: 125px; font-size: 12px; height: 31px;" required>
+                                    <input type="date" class="form-control form-control-sm" id="p_akhir" name="p_akhir" value="<?= htmlspecialchars($p_akhir ?? ''); ?>" style="width: 125px; font-size: 12px; height: 31px;" required>
                                     <button type="submit" name="tampilkan" class="btn btn-primary btn-sm" style="font-size: 12px; padding: 4px 8px; white-space: nowrap;">Tampilkan</button>
                                 </div>
                             </form>
